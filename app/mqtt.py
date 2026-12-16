@@ -3,7 +3,6 @@ import json
 import logging
 import os
 import ssl
-import urllib.request
 
 from asyncio_mqtt import MqttError
 from asyncio_mqtt.client import Client
@@ -18,42 +17,16 @@ LOGGER = logging.getLogger(__name__)
 DISCOVERY_PREFIX = "homeassistant"
 GATEWAY_ID = "pesetech2mqtt"
 MAX_TRANSITION_SECONDS = 37200.0
-SUPERVISOR_MQTT_URL = "http://supervisor/services/mqtt"
 
 
 class InvalidMqttCommand(ValueError):
     pass
 
 
-def supervisor_mqtt_settings():
-    token = os.environ.get("SUPERVISOR_TOKEN")
-    if not token:
-        raise RuntimeError("SUPERVISOR_TOKEN is missing")
-    request = urllib.request.Request(
-        SUPERVISOR_MQTT_URL,
-        headers={"Authorization": f"Bearer {token}"},
-    )
-    with urllib.request.urlopen(request, timeout=10) as response:
-        result = json.load(response)
-    if result.get("result") != "ok" or not isinstance(result.get("data"), dict):
-        raise RuntimeError(f"Supervisor MQTT service request failed: {result!r}")
-    data = result["data"]
-    try:
-        return {
-            "hostname": data["host"],
-            "port": int(data["port"]),
-            "username": data.get("username"),
-            "password": data.get("password"),
-            "tls_context": ssl.create_default_context() if data.get("ssl") else None,
-        }
-    except (KeyError, TypeError, ValueError) as exc:
-        raise RuntimeError(f"Supervisor returned invalid MQTT service data: {data!r}") from exc
-
-
 def mqtt_settings():
     host = os.environ.get("MQTT_HOST")
     if not host:
-        return supervisor_mqtt_settings()
+        raise RuntimeError("MQTT_HOST is required")
     use_ssl = os.environ.get("MQTT_SSL", "").lower() in ("1", "true", "yes")
     return {
         "hostname": host,

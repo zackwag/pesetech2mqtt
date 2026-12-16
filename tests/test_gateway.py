@@ -112,6 +112,19 @@ class GatewayTest(unittest.IsolatedAsyncioTestCase):
             (corrupt / "node.json").write_text("{", encoding="utf-8")
             self.assertEqual(identity(), original)
 
+    def test_app_options_become_env_vars_without_overriding(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "options.json"
+            environ = {"MQTT_PORT": "8883"}
+            gateway.load_addon_options(environ, path)
+            self.assertEqual(environ, {"MQTT_PORT": "8883"})
+
+            options = {"mqtt_host": "core-mosquitto", "mqtt_port": 1883, "mqtt_username": "", "mqtt_ssl": False}
+            path.write_text(json.dumps(options), encoding="utf-8")
+            gateway.load_addon_options(environ, path)
+
+        self.assertEqual(environ, {"MQTT_HOST": "core-mosquitto", "MQTT_PORT": "8883", "MQTT_SSL": "false"})
+
     def test_missing_required_model_is_a_startup_error(self):
         config, store = node_files()
         del store["nodes"][next(iter(store["nodes"]))]["imported_models"]["1306"]

@@ -273,10 +273,24 @@ class PesetechGateway(Application):
                 await asyncio.gather(heartbeat, return_exceptions=True)
 
 
+def load_addon_options(environ, path="/data/options.json"):
+    """As a Home Assistant app, the Supervisor writes options here instead of setting
+    env vars. Copy them in as upper-cased env vars; anything already set wins."""
+    try:
+        options = json.loads(Path(path).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return
+    for key, value in options.items():
+        if value is None or value == "":
+            continue
+        environ.setdefault(key.upper(), str(value).lower() if isinstance(value, bool) else str(value))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", default="/data")
     args = parser.parse_args(argv)
+    load_addon_options(os.environ)
     log_level = getattr(logging, os.environ.get("LOG_LEVEL", "INFO").upper(), logging.INFO)
     logging.basicConfig(level=log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     loop = asyncio.new_event_loop()
