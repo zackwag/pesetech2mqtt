@@ -1,4 +1,4 @@
-asyncio-mqtt==0.12.1
+asyncio-mqtt==0.16.2
 bitstring==4.4.0
 git+https://github.com/dominikberse/python-bluetooth-mesh@bac0c43553b23a8e68897a8d36a6f06c8cade684
 cffi==1.15.1
@@ -12,12 +12,12 @@ marshmallow==3.26.2
 numpy==1.23.3
 packaging==21.3
 paho-mqtt==1.6.1
-pluggy==1.0.0
+pluggy==1.7.0
 prompt-toolkit==3.0.53
 pycparser==2.21
 pymesh==1.0.2
-pyparsing==3.0.9
-PyYAML==6.0
-six==1.16.0
-typing-extensions==4.3.0
-wcwidth==0.2.5
+pyparsing==3.3.3
+PyYAML==6.0.4
+six==1.17.0
+typing-extensions==4.16.0
+wcwidth==0.9.6
