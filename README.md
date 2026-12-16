@@ -164,3 +164,9 @@ make test    # run unit tests
 make lint    # run ruff
 make build   # build Docker image
 ```
+
+---
+
+## Credits
+
+Based on [pesetech-home-assistant](https://github.com/hrdwdmrbl/pesetech-home-assistant) by Marc Beaupre, the original Home Assistant add-on for these skylights.
