@@ -14,7 +14,7 @@ packaging==26.4
 paho-mqtt==1.6.1
 pluggy==1.7.0
 prompt-toolkit==3.0.53
-pycparser==2.21
+pycparser==3.11
 pymesh==1.0.2
 pyparsing==3.3.3
 PyYAML==6.0.4
