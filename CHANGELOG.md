@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/zackwag/pesetech2mqtt/compare/v1.3.0...v1.4.0) (2026-12-16)
+
+
+### Features
+
+* read settings from Home Assistant app options ([#36](https://github.com/zackwag/pesetech2mqtt/issues/36)) ([fc1e4e8](https://github.com/zackwag/pesetech2mqtt/commit/fc1e4e85a9fd2c22108ee9fb70c9c7657e9e9f10))
+
 ## [1.3.0](https://github.com/zackwag/pesetech2mqtt/compare/v1.2.1...v1.3.0) (2026-12-16)
 
 
