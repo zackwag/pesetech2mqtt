@@ -80,9 +80,9 @@ def install_stubs():
     config.GATTNamespaceDescriptor = type("GATTNamespaceDescriptor", (), {"MAIN": object()})
     onoff = types.ModuleType("bluetooth_mesh.messages.generic.onoff")
     onoff.GenericOnOffOpcode = GenericOnOffOpcode
-    lightness = types.ModuleType("bluetooth_mesh.messages.generic.light.lightness")
+    lightness = types.ModuleType("bluetooth_mesh.messages.light.lightness")
     lightness.LightLightnessOpcode = LightLightnessOpcode
-    ctl = types.ModuleType("bluetooth_mesh.messages.generic.light.ctl")
+    ctl = types.ModuleType("bluetooth_mesh.messages.light.ctl")
     ctl.LightCTLOpcode = LightCTLOpcode
 
     modules = {
@@ -94,9 +94,9 @@ def install_stubs():
         "bluetooth_mesh.messages.config": config,
         "bluetooth_mesh.messages.generic": types.ModuleType("bluetooth_mesh.messages.generic"),
         "bluetooth_mesh.messages.generic.onoff": onoff,
-        "bluetooth_mesh.messages.generic.light": types.ModuleType("bluetooth_mesh.messages.generic.light"),
-        "bluetooth_mesh.messages.generic.light.lightness": lightness,
-        "bluetooth_mesh.messages.generic.light.ctl": ctl,
+        "bluetooth_mesh.messages.light": types.ModuleType("bluetooth_mesh.messages.light"),
+        "bluetooth_mesh.messages.light.lightness": lightness,
+        "bluetooth_mesh.messages.light.ctl": ctl,
     }
     sys.modules.update(modules)
 

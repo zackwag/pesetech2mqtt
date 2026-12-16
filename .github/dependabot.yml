@@ -22,15 +22,10 @@ updates:
       development:
         dependency-type: "development"
         update-types: ["minor", "patch"]
-    # Held back by the pinned bluetooth-mesh commit in requirements.txt. Any
-    # newer version fails to install, which also blocks the whole group.
+    # asyncio-mqtt accepts paho-mqtt 2.x but crashes when it connects.
     ignore:
-      - dependency-name: "construct"
-      - dependency-name: "crc"
-      - dependency-name: "cryptography"
-      - dependency-name: "ecdsa"
-      - dependency-name: "marshmallow"
-        versions: [">=4"]
+      - dependency-name: "paho-mqtt"
+        versions: [">=2"]
 
   - package-ecosystem: "docker"
     directory: "/"
@@ -42,6 +37,10 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+    # bluetooth-mesh 1.0 requires Python 3.14.
+    ignore:
+      - dependency-name: "python"
+        versions: [">=3.15"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
