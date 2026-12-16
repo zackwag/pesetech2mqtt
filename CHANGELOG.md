@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0](https://github.com/zackwag/pesetech2mqtt/compare/v1.2.1...v1.3.0) (2026-12-16)
+
+
+### Features
+
+* move to bluetooth-mesh 1.0 and Python 3.14 ([#31](https://github.com/zackwag/pesetech2mqtt/issues/31)) ([a03d995](https://github.com/zackwag/pesetech2mqtt/commit/a03d995bf5f927c468b015511c5b3e9cd8ab49bc))
+
+
+### Bug Fixes
+
+* keep the gateway's mesh identity across image upgrades ([#30](https://github.com/zackwag/pesetech2mqtt/issues/30)) ([fb04a42](https://github.com/zackwag/pesetech2mqtt/commit/fb04a42cd87fe5ddcf51e03992ac07a834fd90be))
+
 ## [1.2.1](https://github.com/zackwag/pesetech2mqtt/compare/v1.2.0...v1.2.1) (2026-12-16)
 
 
