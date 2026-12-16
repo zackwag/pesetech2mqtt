@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.2.1](https://github.com/zackwag/pesetech2mqtt/compare/v1.2.0...v1.2.1) (2026-12-16)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump actions/download-artifact from 4 to 8 ([#6](https://github.com/zackwag/pesetech2mqtt/issues/6)) ([51b06bd](https://github.com/zackwag/pesetech2mqtt/commit/51b06bdfed78a4500369236cd863ce60884af0fd))
+* **deps:** bump amannn/action-semantic-pull-request from 5 to 6 ([#7](https://github.com/zackwag/pesetech2mqtt/issues/7)) ([d14d781](https://github.com/zackwag/pesetech2mqtt/commit/d14d781d8949ff1d6f68d523d9f3a209d9025a76))
+* **deps:** bump bitstring from 3.1.9 to 4.4.0 ([#10](https://github.com/zackwag/pesetech2mqtt/issues/10)) ([fdbd026](https://github.com/zackwag/pesetech2mqtt/commit/fdbd02615843438b782bf8585c1cc99645d01ba2))
+* **deps:** bump cffi from 1.15.1 to 2.1.1 ([#11](https://github.com/zackwag/pesetech2mqtt/issues/11)) ([a867bc1](https://github.com/zackwag/pesetech2mqtt/commit/a867bc19d8e4d67d0023752f780a93beadceda3e))
+* **deps:** bump docker/build-push-action from 6 to 7 ([#5](https://github.com/zackwag/pesetech2mqtt/issues/5)) ([bb35827](https://github.com/zackwag/pesetech2mqtt/commit/bb3582711f4fdbde9cb55bcbe545c87ca554bbda))
+* **deps:** bump docker/login-action from 3 to 4 ([#4](https://github.com/zackwag/pesetech2mqtt/issues/4)) ([161c763](https://github.com/zackwag/pesetech2mqtt/commit/161c763a998b294079978d2f6d8826b367362fa9))
+* **deps:** bump docker/metadata-action from 5 to 6 ([#2](https://github.com/zackwag/pesetech2mqtt/issues/2)) ([123e864](https://github.com/zackwag/pesetech2mqtt/commit/123e864c364bae7ac50f563596191bcda717ca36))
+* **deps:** bump packaging from 21.3 to 26.4 ([#9](https://github.com/zackwag/pesetech2mqtt/issues/9)) ([b378ae4](https://github.com/zackwag/pesetech2mqtt/commit/b378ae43e5b11be2ada89ae0b7a3b25618f7ea8b))
+* **deps:** bump prompt-toolkit from 2.0.10 to 3.0.53 ([#26](https://github.com/zackwag/pesetech2mqtt/issues/26)) ([262c904](https://github.com/zackwag/pesetech2mqtt/commit/262c904ea40235e84e8b409857bfd1bb4082433a))
+* **deps:** bump the production group across 1 directory with 7 updates ([#25](https://github.com/zackwag/pesetech2mqtt/issues/25)) ([27e1401](https://github.com/zackwag/pesetech2mqtt/commit/27e1401441545269885985edd3e3bdf7a251ceeb))
+
 ## [1.2.0](https://github.com/zackwag/pesetech2mqtt/compare/v1.1.1...v1.2.0) (2026-11-04)
 
 
