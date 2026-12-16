@@ -4,9 +4,9 @@ import time
 from uuid import UUID
 
 from bluetooth_mesh import models
-from bluetooth_mesh.messages.generic.light.ctl import LightCTLOpcode
-from bluetooth_mesh.messages.generic.light.lightness import LightLightnessOpcode
 from bluetooth_mesh.messages.generic.onoff import GenericOnOffOpcode
+from bluetooth_mesh.messages.light.ctl import LightCTLOpcode
+from bluetooth_mesh.messages.light.lightness import LightLightnessOpcode
 
 LOGGER = logging.getLogger(__name__)
 

@@ -153,8 +153,20 @@ class PesetechGateway(Application):
         return self._network_index, self._network_key
 
     @property
+    def subnet_keys(self):
+        return [self.primary_net_key]
+
+    @property
     def app_keys(self):
         return [(self._app_index, self._app_network_index, self._app_key)]
+
+    def _provisioning_unsupported(self, *args):
+        raise NotImplementedError("pesetech2mqtt doesn't provision devices")
+
+    # Application requires these, but BlueZ only calls them while provisioning.
+    private_key = public_key = _provisioning_unsupported
+    display_string = display_numeric = prompt_static = prompt_numeric = _provisioning_unsupported
+    scan_result = request_prov_data = add_node_complete = add_node_failed = _provisioning_unsupported
 
     def _load_remote_nodes(self, store):
         remote = required_mapping(store, "remote_nodes", "store.yaml")
