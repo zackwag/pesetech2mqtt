@@ -23,17 +23,42 @@ class InvalidMqttCommand(ValueError):
     pass
 
 
+def mqtt_tls_context(environ):
+    """Return an SSL context from the MQTT_TLS / MQTT_*_CERT / MQTT_CLIENT_KEY env vars,
+    or None for plain TCP. Raises ValueError on a conflicting combination."""
+    raw = environ.get("MQTT_TLS", "").strip().lower()
+    if raw not in ("", "true", "1", "yes", "false", "0", "no"):
+        raise ValueError(f"MQTT_TLS must be true or false, got {raw!r}")
+    files = {name: environ.get(name) or None for name in ("MQTT_CA_CERT", "MQTT_CLIENT_CERT", "MQTT_CLIENT_KEY")}
+    set_files = [name for name, path in files.items() if path]
+    if raw in ("false", "0", "no") and set_files:
+        raise ValueError(f"MQTT_TLS is false but {', '.join(set_files)} is set")
+    if bool(files["MQTT_CLIENT_CERT"]) != bool(files["MQTT_CLIENT_KEY"]):
+        raise ValueError("MQTT_CLIENT_CERT and MQTT_CLIENT_KEY must be set together")
+    if raw not in ("true", "1", "yes") and not set_files:
+        return None
+    try:
+        context = ssl.create_default_context(cafile=files["MQTT_CA_CERT"])
+        # Python 3.13+ strict mode rejects private CAs made with plain openssl commands.
+        context.verify_flags &= ~ssl.VERIFY_X509_STRICT
+        if files["MQTT_CLIENT_CERT"]:
+            context.load_cert_chain(files["MQTT_CLIENT_CERT"], files["MQTT_CLIENT_KEY"])
+    except OSError as exc:
+        raise RuntimeError(f"Failed to set up MQTT TLS from {', '.join(set_files)}: {exc}") from exc
+    return context
+
+
 def mqtt_settings():
     host = os.environ.get("MQTT_HOST")
     if not host:
         raise RuntimeError("MQTT_HOST is required")
-    use_ssl = os.environ.get("MQTT_SSL", "").lower() in ("1", "true", "yes")
+    tls_context = mqtt_tls_context(os.environ)
     return {
         "hostname": host,
-        "port": int(os.environ.get("MQTT_PORT", "8883" if use_ssl else "1883")),
+        "port": int(os.environ.get("MQTT_PORT") or ("8883" if tls_context else "1883")),
         "username": os.environ.get("MQTT_USERNAME") or None,  # treat "" as absent
         "password": os.environ.get("MQTT_PASSWORD") or None,  # treat "" as absent
-        "tls_context": ssl.create_default_context() if use_ssl else None,
+        "tls_context": tls_context,
     }
 
 

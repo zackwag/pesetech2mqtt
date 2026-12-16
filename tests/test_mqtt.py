@@ -1,6 +1,8 @@
 import json
+import ssl
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 from uuid import UUID
 
 from support import install_stubs
@@ -9,6 +11,48 @@ install_stubs()
 
 from app import mqtt
 from app.skylight import BRIGHTNESS, ONOFF, TEMPERATURE
+
+
+class MqttTlsTest(unittest.TestCase):
+    def test_off_by_default_and_when_disabled(self):
+        for environ in ({}, {"MQTT_TLS": ""}, {"MQTT_TLS": "false"}):
+            with self.subTest(environ=environ):
+                self.assertIsNone(mqtt.mqtt_tls_context(environ))
+
+    def test_verifies_broker_without_strict_mode(self):
+        context = mqtt.mqtt_tls_context({"MQTT_TLS": "true"})
+        self.assertTrue(context.check_hostname)
+        self.assertEqual(context.verify_mode, ssl.CERT_REQUIRED)
+        self.assertFalse(context.verify_flags & ssl.VERIFY_X509_STRICT)
+
+    @patch("app.mqtt.ssl.create_default_context")
+    def test_enabled_by_flag_or_files(self, create):
+        key_pair = {"MQTT_CLIENT_CERT": "/c.crt", "MQTT_CLIENT_KEY": "/c.key"}
+        for environ, cafile in (
+            ({"MQTT_TLS": "true"}, None),
+            ({"MQTT_CA_CERT": "/ca.crt"}, "/ca.crt"),
+            (key_pair, None),
+        ):
+            with self.subTest(environ=environ):
+                self.assertIs(mqtt.mqtt_tls_context(environ), create.return_value)
+                create.assert_called_with(cafile=cafile)
+        create.return_value.load_cert_chain.assert_called_once_with("/c.crt", "/c.key")
+
+    def test_rejects_conflicting_or_unreadable_settings(self):
+        for environ, error, message in (
+            ({"MQTT_TLS": "ture"}, ValueError, "must be true or false"),
+            ({"MQTT_TLS": "false", "MQTT_CA_CERT": "/ca.crt"}, ValueError, "false but MQTT_CA_CERT"),
+            ({"MQTT_CLIENT_CERT": "/c.crt"}, ValueError, "must be set together"),
+            ({"MQTT_CLIENT_KEY": "/c.key"}, ValueError, "must be set together"),
+            ({"MQTT_CA_CERT": "/missing/ca.crt"}, RuntimeError, "from MQTT_CA_CERT"),
+        ):
+            with self.subTest(environ=environ), self.assertRaisesRegex(error, message):
+                mqtt.mqtt_tls_context(environ)
+
+    def test_port_default_follows_tls(self):
+        for environ, port in (({}, 1883), ({"MQTT_TLS": "true"}, 8883), ({"MQTT_TLS": "true", "MQTT_PORT": "1"}, 1)):
+            with self.subTest(environ=environ), patch.dict("os.environ", {"MQTT_HOST": "h", **environ}, clear=True):
+                self.assertEqual(mqtt.mqtt_settings()["port"], port)
 
 
 class MessageStream:
