@@ -13,7 +13,7 @@ numpy==1.23.3
 packaging==21.3
 paho-mqtt==1.6.1
 pluggy==1.0.0
-prompt-toolkit==2.0.10
+prompt-toolkit==3.0.53
 pycparser==2.21
 pymesh==1.0.2
 pyparsing==3.0.9
