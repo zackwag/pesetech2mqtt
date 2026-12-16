@@ -22,6 +22,15 @@ updates:
       development:
         dependency-type: "development"
         update-types: ["minor", "patch"]
+    # Held back by the pinned bluetooth-mesh commit in requirements.txt. Any
+    # newer version fails to install, which also blocks the whole group.
+    ignore:
+      - dependency-name: "construct"
+      - dependency-name: "crc"
+      - dependency-name: "cryptography"
+      - dependency-name: "ecdsa"
+      - dependency-name: "marshmallow"
+        versions: [">=4"]
 
   - package-ecosystem: "docker"
     directory: "/"
