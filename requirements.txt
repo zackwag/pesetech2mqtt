@@ -11,7 +11,7 @@ ecdsa==0.15
 marshmallow==3.26.2
 numpy==1.23.3
 packaging==26.4
-paho-mqtt==1.6.1
+paho-mqtt==2.2.0
 pluggy==1.7.0
 prompt-toolkit==3.0.53
 pycparser==2.21
