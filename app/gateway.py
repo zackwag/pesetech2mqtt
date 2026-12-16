@@ -1,5 +1,6 @@
 import argparse
 import asyncio
+import json
 import logging
 import os
 from pathlib import Path
@@ -109,6 +110,29 @@ def load_nodes(config, store):
     return nodes
 
 
+def saved_node_uuid(data_dir, device_key):
+    """Find the BlueZ node this install already uses, or None on a first start.
+
+    Skylights ignore sequence numbers they have already seen from our address,
+    so if image upgrades left several nodes behind, the furthest ahead wins.
+    """
+    found = []
+    for path in (data_dir / "mesh-storage").glob("*/node.json"):
+        try:
+            node_uuid = UUID(path.parent.name)
+            node = json.loads(path.read_text(encoding="utf-8"))
+            if bytes.fromhex(node["deviceKey"]) != device_key:
+                continue
+            progress = (int(node.get("IVindex", 0)), int(node.get("sequenceNumber", 0)))
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            LOGGER.warning("Ignoring unreadable BlueZ node %s: %s", path, exc)
+            continue
+        # Without its token BlueZ won't let us attach to the node.
+        if (data_dir / ".cache" / "bluetooth-mesh" / str(node_uuid)).exists():
+            found.append((progress, node_uuid))
+    return max(found)[1] if found else None
+
+
 class PesetechGateway(Application):
     COMPANY_ID = 0x05F1
     PRODUCT_ID = 1
@@ -125,7 +149,9 @@ class PesetechGateway(Application):
 
         keychain = required_mapping(store, "keychain", "store.yaml")
         local = required_mapping(store, "local", "store.yaml")
-        self._dev_key = DeviceKey(required_key(keychain, "device_key", "store.yaml keychain"))
+        device_key = required_key(keychain, "device_key", "store.yaml keychain")
+        self._dev_key = DeviceKey(device_key)
+        self._saved_uuid = saved_node_uuid(data_dir, device_key)
         self._network_index = required_int(keychain, "network_key_index", "store.yaml keychain", 0, 0xFFF)
         self._network_key = NetworkKey(required_key(keychain, "network_key", "store.yaml keychain"))
         self._app_index = required_int(keychain, "app_key_index", "store.yaml keychain", 0, 0xFFF)
@@ -143,6 +169,11 @@ class PesetechGateway(Application):
         self.iv_index = required_int(local, "iv_index", "store.yaml local", 0, 0xFFFFFFFF)
         self.nodes = load_nodes(config, store)
         self.remote_nodes = self._load_remote_nodes(store)
+
+    @property
+    def uuid(self):
+        # The library derives this from /etc/machine-id, which changes with every image build.
+        return self._saved_uuid or super().uuid
 
     @property
     def dev_key(self):
