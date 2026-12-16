@@ -85,3 +85,7 @@ configuration — the mesh export is only needed for the initial import.
   raw L2CAP sockets and needs direct access to the host Bluetooth adapter.
 - Off-with-transition is unreliable on these lights. Use a brightness/color
   transition first, then turn off separately.
+
+## Credits
+
+Based on [pesetech-home-assistant](https://github.com/hrdwdmrbl/pesetech-home-assistant) by Marc Beaupre, the original Home Assistant add-on for these skylights.
