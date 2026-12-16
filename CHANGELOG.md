@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/zackwag/pesetech2mqtt/compare/v1.4.0...v2.0.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* align MQTT TLS settings with the other bridges ([#38](https://github.com/zackwag/pesetech2mqtt/issues/38))
+
+### Features
+
+* align MQTT TLS settings with the other bridges ([#38](https://github.com/zackwag/pesetech2mqtt/issues/38)) ([e698877](https://github.com/zackwag/pesetech2mqtt/commit/e6988776c69b65786079ac091f7756bbd2287ba1))
+
 ## [1.4.0](https://github.com/zackwag/pesetech2mqtt/compare/v1.3.0...v1.4.0) (2026-12-16)
 
 
