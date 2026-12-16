@@ -119,11 +119,11 @@ class GatewayTest(unittest.IsolatedAsyncioTestCase):
             gateway.load_addon_options(environ, path)
             self.assertEqual(environ, {"MQTT_PORT": "8883"})
 
-            options = {"mqtt_host": "core-mosquitto", "mqtt_port": 1883, "mqtt_username": "", "mqtt_ssl": False}
+            options = {"mqtt_host": "core-mosquitto", "mqtt_port": 1883, "mqtt_username": "", "mqtt_tls": False}
             path.write_text(json.dumps(options), encoding="utf-8")
             gateway.load_addon_options(environ, path)
 
-        self.assertEqual(environ, {"MQTT_HOST": "core-mosquitto", "MQTT_PORT": "8883", "MQTT_SSL": "false"})
+        self.assertEqual(environ, {"MQTT_HOST": "core-mosquitto", "MQTT_PORT": "8883", "MQTT_TLS": "false"})
 
     def test_missing_required_model_is_a_startup_error(self):
         config, store = node_files()

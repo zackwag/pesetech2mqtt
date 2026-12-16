@@ -61,11 +61,16 @@ services:
 | Env var | Default | Purpose |
 | --- | --- | --- |
 | `MQTT_HOST` | `127.0.0.1` | MQTT broker hostname or IP |
-| `MQTT_PORT` | `1883` / `8883` | Port — defaults to 8883 when `MQTT_SSL=true` |
+| `MQTT_PORT` | `1883` / `8883` | Port — defaults to 8883 with TLS |
 | `MQTT_USERNAME` | — | MQTT username (optional) |
 | `MQTT_PASSWORD` | — | MQTT password (optional) |
-| `MQTT_SSL` | — | Set to `true` to enable TLS |
+| `MQTT_TLS` | `false` | Connect over TLS, verifying the broker against the system trust store. Implied by any of the three below |
+| `MQTT_CA_CERT` | — | Path to a CA certificate (PEM) to verify the broker against, for a private CA |
+| `MQTT_CLIENT_CERT` | — | Path to a client certificate (PEM) for brokers that require one. Needs `MQTT_CLIENT_KEY` |
+| `MQTT_CLIENT_KEY` | — | Path to the client certificate's private key (PEM, unencrypted) |
 | `LOG_LEVEL` | `INFO` | Log verbosity (`DEBUG`, `INFO`, `WARNING`, `ERROR`) |
+
+For TLS, put any certificate files in a `certs` folder inside the data directory and point the variables at them, such as `/data/certs/ca.crt`. The broker's certificate must match `MQTT_HOST`. Certificates are read once at startup, so restart the container after renewing them.
 
 When using the provided `docker-compose.yml`, two additional variables control
 **host-side** mount locations (set in `.env`; not passed into the container):

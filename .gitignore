@@ -12,5 +12,6 @@ docker/config/store.yaml
 docker/config/store.bak.yaml
 docker/config/.cache/
 docker/config/mesh-storage/
+docker/config/certs/
 docker/pesetech_mesh.json
 .env
