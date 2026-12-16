@@ -167,11 +167,11 @@ class MqttTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_internal_handler_failure_propagates_from_mqtt_service(self):
         original_client = mqtt.Client
-        original_settings = mqtt.supervisor_mqtt_settings
+        original_settings = mqtt.mqtt_settings
         node = FakeNode(fail=True)
         FakeMqttClient.messages = [SimpleNamespace(payload=b'{"state":"OFF"}')]
         mqtt.Client = FakeMqttClient
-        mqtt.supervisor_mqtt_settings = lambda: {
+        mqtt.mqtt_settings = lambda: {
             "hostname": "mqtt",
             "port": 1883,
             "username": None,
@@ -183,7 +183,7 @@ class MqttTest(unittest.IsolatedAsyncioTestCase):
                 await mqtt.run_mqtt([node])
         finally:
             mqtt.Client = original_client
-            mqtt.supervisor_mqtt_settings = original_settings
+            mqtt.mqtt_settings = original_settings
             FakeMqttClient.messages = []
 
 
