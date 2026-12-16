@@ -20,4 +20,4 @@ pyparsing==3.0.9
 PyYAML==6.0
 six==1.16.0
 typing-extensions==4.3.0
-wcwidth==0.2.5
+wcwidth==0.9.6
