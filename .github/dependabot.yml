@@ -1,5 +1,9 @@
 version: 2
 updates:
+  # Commit prefixes follow release impact: release-please cuts a release for
+  # chore, but not for build or ci. Python packages and the base image ship in
+  # the published Docker image, so they release; workflow actions don't.
+  #
   # Minor and patch updates are grouped per ecosystem, so a week's updates run
   # CI once per group rather than once per package. Major updates still get
   # their own PR.
