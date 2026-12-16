@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from uuid import UUID
 
 from support import install_stubs
 
@@ -46,6 +47,17 @@ def node_files():
     return config, store
 
 
+def save_bluez_node(root, node_uuid, device_key="00" * 16, iv_index=42, sequence=0, token=True):
+    node_dir = root / "mesh-storage" / node_uuid.hex
+    node_dir.mkdir(parents=True)
+    node = {"deviceKey": device_key, "IVindex": iv_index, "sequenceNumber": sequence}
+    (node_dir / "node.json").write_text(json.dumps(node), encoding="utf-8")
+    if token:
+        tokens = root / ".cache" / "bluetooth-mesh"
+        tokens.mkdir(parents=True, exist_ok=True)
+        (tokens / str(node_uuid)).write_text("{}", encoding="utf-8")
+
+
 class Operation:
     def __init__(self, error=None):
         self.error = error
@@ -72,6 +84,33 @@ class GatewayTest(unittest.IsolatedAsyncioTestCase):
 
             self.assertEqual([node.id for node in app.nodes], ["skylight_a"])
             self.assertEqual(before, (config_path.read_bytes(), store_path.read_bytes()))
+
+    async def test_keeps_saved_node_identity_across_images(self):
+        config, store = node_files()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "config.yaml").write_text(json.dumps(config), encoding="utf-8")
+            (root / "store.yaml").write_text(json.dumps(store), encoding="utf-8")
+
+            def identity():
+                return gateway.PesetechGateway(asyncio.get_running_loop(), root).uuid
+
+            self.assertEqual(identity(), STUBS.Application.uuid)
+
+            original = UUID(int=3)
+            save_bluez_node(root, original, sequence=5000)
+            self.assertEqual(identity(), original)
+
+            # None of these may replace it: a node left by an upgrade, one with an
+            # older IV index, another install's, one without a token, a corrupt one.
+            save_bluez_node(root, UUID(int=4), sequence=10)
+            save_bluez_node(root, UUID(int=5), iv_index=41, sequence=9000)
+            save_bluez_node(root, UUID(int=6), device_key="44" * 16, sequence=9000)
+            save_bluez_node(root, UUID(int=7), sequence=9000, token=False)
+            corrupt = root / "mesh-storage" / UUID(int=8).hex
+            corrupt.mkdir()
+            (corrupt / "node.json").write_text("{", encoding="utf-8")
+            self.assertEqual(identity(), original)
 
     def test_missing_required_model_is_a_startup_error(self):
         config, store = node_files()

@@ -3,6 +3,7 @@ import sys
 import types
 from collections import defaultdict
 from enum import IntEnum
+from uuid import UUID
 
 _STUBS = None
 
@@ -50,6 +51,8 @@ def install_stubs():
     application = types.ModuleType("bluetooth_mesh.application")
 
     class Application:
+        uuid = UUID("99999999-9999-5999-8999-999999999999")
+
         def __init__(self, loop):
             self.loop = loop
             self.elements = {}
@@ -127,6 +130,7 @@ def install_stubs():
     sys.modules["asyncio_mqtt.client"] = asyncio_mqtt_client
 
     _STUBS = types.SimpleNamespace(
+        Application=Application,
         models=models,
         GenericOnOffOpcode=GenericOnOffOpcode,
         LightLightnessOpcode=LightLightnessOpcode,
