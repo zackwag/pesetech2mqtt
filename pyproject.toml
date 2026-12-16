@@ -14,7 +14,7 @@ dependencies = [
     "cryptography==3.3.2",
     "dbus-next==0.2.3",
     "marshmallow==3.26.2",
-    "numpy==1.23.3",
+    "numpy==2.2.6",
     "pyyaml==6.0.4",
 ]
 
