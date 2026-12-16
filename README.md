@@ -67,6 +67,12 @@ devices) are automatically ignored during import.
 
 ---
 
+## Run as a Home Assistant App
+
+On Home Assistant OS or Supervised, you can run pesetech2mqtt as an app (formerly add-on) instead of a separate container. Add `https://github.com/zackwag/ha-addons` under Settings → Apps → App store → ⋮ → Repositories, then install **Pesetech2MQTT**. Its documentation tab covers setup and moving from the container.
+
+---
+
 ## Run in Docker
 
 ### 1. Get your mesh export
