@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/zackwag/pesetech2mqtt/compare/v2.0.0...v2.0.1) (2026-12-23)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump pyyaml from 6.0.4 to 6.0.5 in the production group ([#40](https://github.com/zackwag/pesetech2mqtt/issues/40)) ([632e76d](https://github.com/zackwag/pesetech2mqtt/commit/632e76d2ab65087add8b4e1fe5d454bc9e038621))
+
 ## [2.0.0](https://github.com/zackwag/pesetech2mqtt/compare/v1.4.0...v2.0.0) (2026-12-16)
 
 
